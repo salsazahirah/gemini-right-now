@@ -191,6 +191,17 @@
             z-index: -1;
         }
 
+        .toggle-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow:
+                0 0 8px 1px rgba(145, 160, 255, 0.65),
+                0 0 18px 3px rgba(75, 95, 245, 0.5);
+        }
+
         .toggle-label {
             position: absolute;
             top: 0;
@@ -254,7 +265,9 @@
 
         <div class="second-image">
             <div class="toggle-switch" role="img" aria-label="Tombol aktif bergeser dari Percakapan ke Tugas">
-                <span class="toggle-active" aria-hidden="true"></span>
+                <span class="toggle-active" aria-hidden="true">
+                    <span class="toggle-glow"></span>
+                </span>
                 <span class="toggle-label toggle-conversation" aria-hidden="true">Percakapan</span>
                 <span class="toggle-label toggle-tasks" aria-hidden="true">Tugas</span>
             </div>
@@ -270,6 +283,7 @@
             bannerTimeline
                 .set(".phone-status-word", { opacity: 0 }, 0)
                 .set(".phone-status-dot", { y: -7.5, opacity: 0 }, 0)
+                .set(".toggle-glow", { opacity: 0 }, 0)
                 .set(".toggle-active", { left: 3, width: "calc(58% - 3px)" }, 0)
                 .set(".toggle-conversation", { color: "#08080b" }, 0)
                 .set(".toggle-tasks", { color: "#555462" }, 0);
@@ -308,6 +322,17 @@
 
             bannerTimeline.addLabel("toggleComplete");
 
+            bannerTimeline.fromTo(".toggle-glow", {
+                opacity: 0
+            }, {
+                opacity: 1,
+                duration: 0.8,
+                repeat: 3,
+                yoyo: true,
+                ease: "sine.inOut",
+                immediateRender: false
+            }, "toggleComplete");
+
             bannerTimeline.fromTo(".phone-status-word", {
                 opacity: 0
             }, {
@@ -335,6 +360,20 @@
 
                 bannerTimeline.add(dotTimeline, "toggleComplete+=" + index * 0.1);
             });
+
+            // Extend the pulse only after the final banner iteration.
+            var playbackTimeline = gsap.timeline();
+            playbackTimeline.add(bannerTimeline, 0)
+                .fromTo(".toggle-glow", {
+                    opacity: 0
+                }, {
+                    opacity: 1,
+                    duration: 0.8,
+                    repeat: 3,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    immediateRender: false
+                });
         });
     </script>
 </body>
