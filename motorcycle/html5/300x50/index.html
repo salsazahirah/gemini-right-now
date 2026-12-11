@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ad.size" content="width=300,height=50">
+    <meta name="ad.orientation" content="portrait,landscape">
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>300x50</title>
+
+    <!-- Required Google Ads clickTag definition -->
+    <script type="text/javascript">
+        var clickTag = "https://gemini.google/about/";
+    </script>
+
+    <script src="assets/gsap.min.js"></script>
+    
+    <style>
+        @font-face {
+            font-family: "Google Sans Flex";
+            src: url("assets/google-sans-flex.woff2") format("woff2");
+            font-weight: 100 1000;
+            font-style: normal;
+        }
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Google Sans Flex", sans-serif;
+            font-optical-sizing: auto;
+        }
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .ads-container {
+            position: relative;
+            width: 300px;
+            height: 50px;
+            overflow: hidden;
+            background: linear-gradient(0deg, #26206A 0%, #000 50%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .logo {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            width: 100px;
+            z-index: 2;
+        }
+
+        .logo, .main-title, .prompt-box, .image-card {
+            flex-shrink: 0;
+        }
+
+        .main-title {
+            position: absolute;
+            left: 146px;
+            top: 7px;
+            width: 144px;
+            white-space: nowrap;
+            font-variation-settings: "opsz" 144, "wdth" 37, "wght" 700, "GRAD" 37, "ROND" 0, "slnt" 0;
+            text-align: center;
+            font-size: 20px;
+            line-height: 0.9;
+            color: #fff;
+            z-index: 2;
+        }
+
+        .main-title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(8px);
+            filter: blur(3px);
+        }
+
+        .link {
+            position: absolute;
+            inset: 0;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div class="ads-container" aria-label="Google Gemini: Dia Lagi Riset Hunian Sesuai Keinginan">
+        <div class="logo">
+            <img src="assets/gemini-logo.png" alt="Google Logo" class="brand-logo" loading="lazy">
+        </div>
+
+        <div class="main-title" id="mainTitle">
+            <span class="main-title-line">DIA LAGI RISET HUNIAN</span>
+            <span class="main-title-line">SESUAI KEINGINAN</span>
+        </div>
+
+
+        
+        <a class="link" aria-label="Buka Google Gemini" href="javascript:window.open(window.clickTag)"></a>
+    </div>
+
+    <script>
+        document.fonts.ready.then(function () {
+            // Small banners show the headline only, with a 2s reading pause.
+            var bannerTimeline = gsap.timeline({ repeat: 2, repeatDelay: 2 });
+            bannerTimeline.fromTo("#mainTitle .main-title-line", {
+                opacity: 0,
+                y: 8,
+                filter: "blur(3px)"
+            }, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.5,
+                stagger: 0.2,
+                ease: "power2.out"
+            }, 0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ad.size" content="width=970,height=250">
+    <meta name="ad.orientation" content="portrait,landscape">
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>970x250</title>
+
+    <!-- Required Google Ads clickTag definition -->
+    <script type="text/javascript">
+        var clickTag = "https://gemini.google/about/";
+    </script>
+
+    <script src="assets/gsap.min.js"></script>
+    
+    <style>
+        @font-face {
+            font-family: "Google Sans Flex";
+            src: url("assets/google-sans-flex.woff2") format("woff2");
+            font-weight: 100 1000;
+            font-style: normal;
+        }
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Google Sans Flex", sans-serif;
+            font-optical-sizing: auto;
+        }
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .ads-container {
+            position: relative;
+            width: 970px;
+            height: 250px;
+            overflow: hidden;
+            background: #000 url("assets/bg.jpg") no-repeat center center / cover;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .logo {
+            position: absolute;
+            left: 24px;
+            top: 114px;
+            width: 172px;
+            z-index: 2;
+        }
+
+        .logo, .main-title, .prompt-box, .image-card {
+            flex-shrink: 0;
+        }
+
+        .main-title {
+            position: absolute;
+            left: 410px;
+            top: 22px;
+            width: 200px;
+            white-space: nowrap;
+            font-variation-settings: "opsz" 144, "wdth" 37, "wght" 700, "GRAD" 37, "ROND" 0, "slnt" 0;
+            text-align: center;
+            font-size: 46px;
+            line-height: 0.9;
+            color: #fff;
+            z-index: 2;
+        }
+
+        .main-title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            filter: blur(6px);
+        }
+
+        .main-image {
+            position: absolute;
+            left: 650px;
+            top: -271px;
+            width: 300px;
+            height: 600px;
+            transform-origin: top left;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        .phone-status {
+            position: absolute;
+            top: 459px;
+            left: 39px;
+            width: 202px;
+            height: 28px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Cover the baked-in status while matching the phone's dark gradient. */
+        .phone-status::before {
+            content: "";
+            position: absolute;
+        }
+
+        .phone-status-text {
+            position: absolute;
+            top: 0;
+            left: 25px;
+            margin: 0;
+            color: #fff;
+            font-size: 10.2px;
+            font-weight: 500;
+            line-height: 14px;
+            white-space: nowrap;
+            transform-origin: top left;
+            transform: perspective(700px) rotateX(28deg) skewX(-3deg);
+        }
+
+        .phone-status-line {
+            display: block;
+        }
+
+        .phone-status-word {
+            display: inline-block;
+            opacity: 0;
+        }
+
+        .phone-status-dots {
+            position: absolute;
+            top: 4px;
+            left: 1px;
+            width: 15px;
+            height: 14px;
+            transform: perspective(700px) rotateX(28deg) skewX(-3deg);
+        }
+
+        .phone-status-dot {
+            position: absolute;
+            top: 2px;
+            width: 3px;
+            height: 2.5px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0;
+        }
+
+        .phone-status-dot:nth-child(1) { left: 0; }
+        .phone-status-dot:nth-child(2) { left: 5px; }
+        .phone-status-dot:nth-child(3) { left: 10px; }
+
+        .second-image {
+            position: absolute;
+            left: 710px;
+            top: 188px;
+            width: 170.10000000000002px;
+            height: 36.45px;
+            z-index: 3;
+        }
+
+        .toggle-switch {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 210px;
+            height: 45px;
+            border-radius: 999px;
+            border: 1px solid rgba(168, 167, 220, 0.2);
+            background: linear-gradient(165deg, #17171f 10%, #373746 95%);
+            isolation: isolate;
+            transform-origin: top left;
+            transform: scale(0.81);
+        }
+
+        .toggle-active {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            width: calc(58% - 3px);
+            border-radius: 999px;
+            background: #faf9ff;
+            box-shadow:
+                0 0 7px 1px rgba(110, 116, 255, 0.65),
+                0 0 22px 7px rgba(55, 55, 222, 0.6);
+            z-index: -1;
+        }
+
+        .toggle-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow:
+                0 0 8px 1px rgba(145, 160, 255, 0.65),
+                0 0 18px 3px rgba(75, 95, 245, 0.5);
+        }
+
+        .toggle-label {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 400;
+            letter-spacing: -0.7px;
+        }
+
+        .toggle-conversation {
+            left: 0;
+            width: 58%;
+            color: #08080b;
+        }
+
+        .toggle-tasks {
+            left: 58%;
+            width: 42%;
+            color: #555462;
+        }
+
+        .link {
+            position: absolute;
+            inset: 0;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div class="ads-container" aria-label="Google Gemini: Dia Lagi Riset Hunian Sesuai Keinginan">
+        <div class="logo">
+            <img src="assets/gemini-logo.png" alt="Google Gemini" class="brand-logo">
+        </div>
+
+        <div class="main-title" id="mainTitle">
+            <span class="main-title-line">DIA LAGI</span>
+            <span class="main-title-line">RISET</span>
+            <span class="main-title-line">HUNIAN</span>
+            <span class="main-title-line">SESUAI</span>
+            <span class="main-title-line">KEINGINAN</span>
+        </div>
+
+        <div class="main-image">
+            <img src="assets/phone.png" alt="Tampilan Gemini mencari pilihan kos dekat MRT">
+            <div class="phone-status">
+                <span class="phone-status-dots" aria-hidden="true">
+                    <span class="phone-status-dot"></span>
+                    <span class="phone-status-dot"></span>
+                    <span class="phone-status-dot"></span>
+                </span>
+                <p class="phone-status-text">
+                    <span class="phone-status-line"><span class="phone-status-word">Mencari</span> <span class="phone-status-word">dan</span> <span class="phone-status-word">merangkum</span> </span>
+                    <span class="phone-status-line"><span class="phone-status-word">pilihan</span> <span class="phone-status-word">kos</span> <span class="phone-status-word">dekat</span> <span class="phone-status-word">MRT</span></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="second-image">
+            <div class="toggle-switch" role="img" aria-label="Tombol aktif bergeser dari Percakapan ke Tugas">
+                <span class="toggle-active" aria-hidden="true">
+                    <span class="toggle-glow"></span>
+                </span>
+                <span class="toggle-label toggle-conversation" aria-hidden="true">Percakapan</span>
+                <span class="toggle-label toggle-tasks" aria-hidden="true">Tugas</span>
+            </div>
+        </div>
+        
+        <a class="link" href="javascript:window.open(window.clickTag)" aria-label="Coba Google Gemini"></a>
+    </div>
+
+    <script>
+        document.fonts.ready.then(function () {
+            var bannerTimeline = gsap.timeline({ repeat: 2, repeatDelay: 0.5 });
+
+            bannerTimeline
+
+                .set(".phone-status-word", { opacity: 0 }, 0)
+                .set(".phone-status-dot", { y: -7.5, opacity: 0 }, 0)
+                .set(".toggle-glow", { opacity: 0 }, 0)
+                .set(".toggle-active", { left: 3, width: "calc(58% - 3px)" }, 0)
+                .set(".toggle-conversation", { color: "#08080b" }, 0)
+                .set(".toggle-tasks", { color: "#555462" }, 0);
+
+            bannerTimeline.fromTo("#mainTitle .main-title-line", {
+                opacity: 0,
+                y: 20,
+                filter: "blur(6px)"
+            }, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.5,
+                stagger: 0.2,
+                ease: "power2.out"
+            }, 0);
+
+            bannerTimeline.addLabel("titleComplete");
+
+            bannerTimeline.to(".toggle-active", {
+                left: "58%",
+                width: "calc(42% - 3px)",
+                duration: 0.35,
+                ease: "power2.inOut"
+            }, "titleComplete")
+                .to(".toggle-conversation", {
+                    color: "#555462",
+                    duration: 0.35,
+                    ease: "power2.inOut"
+                }, "titleComplete")
+                .to(".toggle-tasks", {
+                    color: "#08080b",
+                    duration: 0.35,
+                    ease: "power2.inOut"
+                }, "titleComplete");
+
+            bannerTimeline.addLabel("toggleComplete");
+
+            bannerTimeline.fromTo(".toggle-glow", {
+                opacity: 0
+            }, {
+                opacity: 1,
+                duration: 0.8,
+                repeat: 3,
+                yoyo: true,
+                ease: "sine.inOut",
+                immediateRender: false
+            }, "toggleComplete");
+
+            bannerTimeline.fromTo(".phone-status-word", {
+                opacity: 0
+            }, {
+                opacity: 1,
+                duration: 0.3,
+                stagger: 0.1,
+                immediateRender: false,
+                ease: "power2.out"
+            }, "toggleComplete");
+
+            document.querySelectorAll(".phone-status-dot").forEach(function (dot, index) {
+                var dotTimeline = gsap.timeline();
+
+                for (var cycle = 0; cycle < 3; cycle += 1) {
+                    dotTimeline.fromTo(dot,
+                        { y: -7.5, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.25, ease: "none", immediateRender: false })
+                        .to(dot, { y: 0, opacity: 1, duration: cycle === 2 ? 0.75 : 0.5, ease: "none" });
+
+                    // End the third pass with all dots visible on the same line.
+                    if (cycle < 2) {
+                        dotTimeline.to(dot, { y: 7.5, opacity: 0, duration: 0.25, ease: "none" });
+                    }
+                }
+
+                bannerTimeline.add(dotTimeline, "toggleComplete+=" + index * 0.1);
+            });
+
+            // Extend the pulse only after the final banner iteration.
+            var playbackTimeline = gsap.timeline();
+            playbackTimeline.add(bannerTimeline, 0)
+                .fromTo(".toggle-glow", {
+                    opacity: 0
+                }, {
+                    opacity: 1,
+                    duration: 0.8,
+                    repeat: 3,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    immediateRender: false
+                });
+        });
+    </script>
+</body>
+</html>
