@@ -92,25 +92,27 @@
             height: 90px;
         }
 
-        /* Crop the original 300x600 Matcha artwork for this format. */
+        /* Keep the pre-cropped artwork and its animated status in the same coordinates. */
         .main-image {
             overflow: hidden;
         }
 
         .phone-content {
             position: absolute;
-            right: 0;
+            left: 0;
             top: 0;
-            width: 210px;
+            width: 252px;
             height: 90px;
         }
 
         .phone-status {
             position: absolute;
-            top: 435px;
-            left: 18px;
+            top: 14.5px;
+            left: 33.5px;
             width: 202px;
             height: 28px;
+            transform-origin: top left;
+            transform: scale(0.7);
             z-index: 1;
             pointer-events: none;
         }
